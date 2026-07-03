@@ -74,12 +74,23 @@ Most apps already use `Ctrl` for these, so they move to the physical `Alt` key:
 
 ## Requirements
 
-- GNOME 40+ on Wayland or X11
+- GNOME 40+ on **Wayland or X11**
 - `gsettings` and `dconf`
 - Firefox (if using the Firefox profile tweak)
 - `ptyxis` or `wezterm` (if using the terminal tab-switching tweaks)
 
-The configuration was built on **Fedora 44 Workstation (GNOME Classic on Wayland)** but works on any GNOME-based distribution.
+The configuration was built on **Fedora 44 Workstation (GNOME Classic on Wayland)** and is fully Wayland-native.
+
+## Wayland compatibility
+
+This setup does **not** use any X11-specific tools such as `xmodmap`, `xbindkeys`, `xcape`, or `setxkbmap`. Everything is configured through GNOME's `gsettings`/`dconf` and D-Bus interfaces, which work identically on both **Wayland** and **X11** GNOME sessions.
+
+- The modifier swap (`Alt` ↔ `Ctrl`, `Caps Lock` → `Shift`) is applied via `org.gnome.desktop.input-sources xkb-options`, which is honored by the Wayland compositor.
+- Custom shortcuts (`Super+Return`, `Super+E`, `Alt+Space`, etc.) are registered with GNOME's media-keys daemon.
+- Window management (`Alt+Tab`, `Alt+F4`) is handled by Mutter on both display servers.
+- The screenshot shortcut calls GNOME Shell directly over D-Bus, so it works on Wayland without X11 screenshot tools.
+
+If you log out and choose a different GNOME session type (Classic, standard, Xorg, or Wayland), the same keyboard configuration will follow your user account.
 
 ## Setup
 
