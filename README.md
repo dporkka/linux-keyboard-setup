@@ -201,6 +201,16 @@ This configuration targets GNOME. For KDE Plasma, Sway, or Hyprland you would ne
 
 The core idea (swap `Alt` and `Ctrl` via XKB, then bind the system switcher to the new `Ctrl` position) translates to any environment, but the files here are GNOME-specific.
 
+### Windows / WSL
+
+This repo also includes a Windows-compatible layer in the `windows/` directory:
+
+- `windows/keyboard-macos.ahk` — AutoHotkey v2 script that remaps `Alt+C/V/X`, `Alt+1..9`, `Caps Lock -> Shift`, and `Ctrl+Tab -> Alt+Tab`.
+- `windows/windows-terminal-shortcuts.json` — Windows Terminal keybindings so `Alt+1..9` switches WSL tabs.
+- `windows/README.md` — full Windows/WSL installation instructions.
+
+Because WSL receives keyboard input from Windows, running the AutoHotkey script on the Windows host makes the same shortcuts work in WSL terminals and GUI apps. See `windows/README.md` for details.
+
 ## Revert
 
 Run the revert script to restore the backed-up settings, GNOME dock shortcuts, IBus triggers, Ptyxis defaults, and the WezTerm `keys.lua` from git:
@@ -228,8 +238,12 @@ configs/
   ptyxis.dconf                    # terminal tab-switching config
   firefox-user.js                 # Firefox accelerator key tweak
   wezterm-tab-switching.patch     # WezTerm Ctrl+number tab bindings
-apply.sh                          # Apply all settings
-revert.sh                         # Restore previous settings
+windows/
+  keyboard-macos.ahk              # AutoHotkey v2 script for Windows/WSL
+  windows-terminal-shortcuts.json # Windows Terminal tab-switching keybindings
+  README.md                       # Windows/WSL setup guide
+apply.sh                          # Apply all settings (Linux)
+revert.sh                         # Restore previous settings (Linux)
 ```
 
 ## License

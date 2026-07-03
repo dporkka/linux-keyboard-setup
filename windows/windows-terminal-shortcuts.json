@@ -1,0 +1,21 @@
+{
+  "//": "Windows Terminal keybindings for macOS-like modifier behavior.",
+  "//": "Merge these into the 'actions' array of your Windows Terminal settings.json.",
+  "//": "With the companion AutoHotkey script, physical Alt sends Ctrl, so these", 
+  "//": "Ctrl-based bindings are triggered by Alt+[key] inside the terminal.",
+  "actions": [
+    { "command": "newTab", "keys": "ctrl+t" },
+    { "command": "closeTab", "keys": "ctrl+w" },
+    { "command": "nextTab", "keys": "ctrl+tab" },
+    { "command": "prevTab", "keys": "ctrl+shift+tab" },
+    { "command": { "action": "switchToTab", "index": 0 }, "keys": "ctrl+1" },
+    { "command": { "action": "switchToTab", "index": 1 }, "keys": "ctrl+2" },
+    { "command": { "action": "switchToTab", "index": 2 }, "keys": "ctrl+3" },
+    { "command": { "action": "switchToTab", "index": 3 }, "keys": "ctrl+4" },
+    { "command": { "action": "switchToTab", "index": 4 }, "keys": "ctrl+5" },
+    { "command": { "action": "switchToTab", "index": 5 }, "keys": "ctrl+6" },
+    { "command": { "action": "switchToTab", "index": 6 }, "keys": "ctrl+7" },
+    { "command": { "action": "switchToTab", "index": 7 }, "keys": "ctrl+8" },
+    { "command": { "action": "switchToTab", "index": 8 }, "keys": "ctrl+9" }
+  ]
+}
