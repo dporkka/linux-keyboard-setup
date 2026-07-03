@@ -1,0 +1,194 @@
+# Linux macOS-like Keyboard Setup
+
+A GNOME/Wayland keyboard configuration that makes a standard PC keyboard behave more like macOS: the physical `Alt` key (next to the spacebar, where macOS `Cmd` lives) becomes the primary modifier for app shortcuts, window management, and launcher access.
+
+## Why this layout?
+
+On a Mac, your thumb rests on `Cmd`. Copy, paste, tab switching, app switching, and Spotlight all use `Cmd`. On a PC keyboard, `Cmd` does not exist, but `Alt` sits in the same ergonomic position. This setup swaps the internal meaning of `Alt` and `Ctrl` so that your thumb naturally controls the actions you use most.
+
+**Key benefits:**
+
+- **Ergonomics:** Your strongest thumb controls copy/paste, tab switching, and app switching instead of your pinky on `Ctrl`.
+- **Consistency across apps:** Browsers, terminals, and editors already use `Ctrl` for shortcuts; after the swap, those shortcuts move to the macOS `Cmd` position.
+- **Muscle memory:** If you switch between a Mac and a Linux machine, the modifier placement stays the same.
+- **Speed:** Direct workspace switching (`Super + 1..4`) and a launcher under `Alt + Space` reduce hand travel to the mouse.
+- **Caps Lock as Escape:** A single press of the unused Caps Lock key sends Escape, which is popular for Vim/Neovim users.
+
+## What changes
+
+### Modifier swap
+
+- Physical `Alt` → sends `Ctrl`
+- Physical `Ctrl` → sends `Alt`
+- `Caps Lock` → `Escape`
+
+### System shortcuts (physical `Alt` key)
+
+| Shortcut | Action |
+|----------|--------|
+| `Alt + Tab` | Window/app switcher |
+| `Alt + Shift + Tab` | Switch backward |
+| `Alt + \`` | Cycle windows of the same app |
+| `Alt + Shift + \`` | Same-app cycle backward |
+| `Alt + F4` | Close window |
+| `Alt + F10` | Maximize / unmaximize |
+| `Alt + F7` | Move window |
+| `Alt + F8` | Resize window |
+| `Alt + Space` | Open GNOME search / launcher |
+
+### Application shortcuts (automatic with the swap)
+
+Most apps already use `Ctrl` for these, so they move to the physical `Alt` key:
+
+| Shortcut | Action |
+|----------|--------|
+| `Alt + C` / `Alt + V` / `Alt + X` | Copy / paste / cut |
+| `Alt + Z` / `Alt + Shift + Z` | Undo / redo |
+| `Alt + T` | New tab |
+| `Alt + W` | Close tab |
+| `Alt + Shift + T` | Reopen closed tab |
+| `Alt + R` | Reload |
+| `Alt + F` | Find |
+| `Alt + 1..9` | Switch to tab 1–9 |
+
+### Custom launchers
+
+| Shortcut | Action |
+|----------|--------|
+| `Super + Return` | Open terminal (`ptyxis`) |
+| `Super + E` | Open editor (`zed`) |
+| `Super + B` | Open browser (`firefox`) |
+| `Super + Shift + S` | Interactive screenshot |
+| `Super + 1..4` | Switch to workspace 1–4 |
+| `Super + Shift + 1..4` | Move window to workspace 1–4 |
+
+### Terminal tab switching
+
+- **Ptyxis:** remapped to `Ctrl + 1..0`, so `Alt + 1..0` switches tabs.
+- **WezTerm:** patch included (`configs/wezterm-tab-switching.patch`) that adds `Ctrl + 1..9` tab switching.
+
+### Browser
+
+- **Firefox:** `user.js` makes `Ctrl` the primary accelerator, so `Alt + 1..9` switches tabs and `Alt + C/V` copies/pastes.
+- **Chromium / Chrome / Edge:** already use `Ctrl + 1..9` for tabs, so the swap makes `Alt + 1..9` work immediately.
+
+## Requirements
+
+- GNOME 40+ on Wayland or X11
+- `gsettings` and `dconf`
+- Firefox (if using the Firefox profile tweak)
+- `ptyxis` or `wezterm` (if using the terminal tab-switching tweaks)
+
+The configuration was built on **Fedora 44 Workstation (GNOME Classic on Wayland)** but works on any GNOME-based distribution.
+
+## Setup
+
+### 1. Clone the repo
+
+```bash
+git clone https://github.com/dporkka/linux-keyboard-setup.git
+cd linux-keyboard-setup
+```
+
+### 2. Run the apply script
+
+```bash
+./apply.sh
+```
+
+The script will:
+- Back up your current GNOME, IBus, and Ptyxis settings to `~/.local/share/linux-keyboard-setup-backups/`
+- Load the GNOME keyboard and shortcut settings
+- Clear IBus triggers so `Alt + Space` opens GNOME search
+- Load the Ptyxis tab-switching configuration
+- Copy `firefox-user.js` to all detected Firefox profiles
+
+### 3. Apply the WezTerm patch (optional)
+
+```bash
+cd ~/.config/wezterm
+git apply /path/to/linux-keyboard-setup/configs/wezterm-tab-switching.patch
+```
+
+### 4. Restart
+
+Log out and log back in. Firefox needs a restart as well for `user.js` to take effect.
+
+## Distribution notes
+
+### Fedora / RHEL / AlmaLinux
+
+Everything should work out of the box. The script uses `gsettings`, `dconf`, and `gdbus`, all installed by default.
+
+```bash
+sudo dnf install gnome-tweaks  # optional, useful for visual shortcut inspection
+```
+
+### Ubuntu / Debian / Pop!_OS
+
+Install the required tools if they are missing:
+
+```bash
+sudo apt update
+sudo apt install dconf-cli gnome-shell
+```
+
+GNOME on Ubuntu uses mostly the same schemas, but some default shortcuts differ slightly. Review `configs/gnome-wm-keybindings.dconf` before applying if you use a non-stock GNOME extension like Pop Shell.
+
+### Arch Linux / EndeavourOS / Manjaro
+
+Install the required tools:
+
+```bash
+sudo pacman -S dconf gnome-shell gsettings-desktop-schemas
+```
+
+If you use a custom GNOME session, verify that `org.gnome.desktop.wm.keybindings` and `org.gnome.settings-daemon.plugins.media-keys` schemas exist:
+
+```bash
+gsettings list-schemas | grep -E "wm.keybindings|media-keys"
+```
+
+### Other desktop environments
+
+This configuration targets GNOME. For KDE Plasma, Sway, or Hyprland you would need different tooling:
+- **KDE Plasma:** use `kwriteconfig5` and System Settings → Shortcuts.
+- **Sway / i3:** configure in `~/.config/sway/config`.
+- **Hyprland:** configure in `~/.config/hypr/hyprland.conf`.
+
+The core idea (swap `Alt` and `Ctrl` via XKB, then bind the system switcher to the new `Ctrl` position) translates to any environment, but the files here are GNOME-specific.
+
+## Revert
+
+Run the revert script to restore the backed-up settings, GNOME dock shortcuts, IBus triggers, Ptyxis defaults, and the WezTerm `keys.lua` from git:
+
+```bash
+./revert.sh
+```
+
+Then log out and back in.
+
+## Important caveats
+
+- `Alt + Space` requires `Control + Space` to be free. The apply script clears the IBus input-method triggers. If you type in multiple languages, re-enable IBus in Settings → Keyboard and pick a different launcher shortcut.
+- `Super + 1..4` replaces the default GNOME dock app launchers. If you want those back, remove the workspace bindings or reassign them to different keys.
+- This setup assumes a US English layout (`us`). Other layouts may need adjusted XKB options.
+
+## Files in this repo
+
+```text
+configs/
+  gnome-input-sources.dconf       # xkb options: Alt/Ctrl swap, Caps Lock as Escape
+  gnome-media-keys.dconf          # custom shortcuts (terminal, editor, browser, screenshot, search)
+  gnome-wm-keybindings.dconf      # window manager shortcuts (switcher, close, maximize, etc.)
+  gnome-shell-keybindings.dconf   # workspace and dock shortcuts
+  ptyxis.dconf                    # terminal tab-switching config
+  firefox-user.js                 # Firefox accelerator key tweak
+  wezterm-tab-switching.patch     # WezTerm Ctrl+number tab bindings
+apply.sh                          # Apply all settings
+revert.sh                         # Restore previous settings
+```
+
+## License
+
+MIT — feel free to adapt this for your own setup.

@@ -1,0 +1,19 @@
+[/]
+default-profile-uuid='7f6f00de4a70f8f873e0fec06a45ac4b'
+profile-uuids=['7f6f00de4a70f8f873e0fec06a45ac4b', '81e67bec99ba8c5ffc208e226a46a5dd']
+window-size=(uint32 212, uint32 49)
+
+[Profiles/81e67bec99ba8c5ffc208e226a46a5dd]
+label='dev'
+
+[Shortcuts]
+focus-tab-1='<ctrl>1'
+focus-tab-10='<ctrl>0'
+focus-tab-2='<ctrl>2'
+focus-tab-3='<ctrl>3'
+focus-tab-4='<ctrl>4'
+focus-tab-5='<ctrl>5'
+focus-tab-6='<ctrl>6'
+focus-tab-7='<ctrl>7'
+focus-tab-8='<ctrl>8'
+focus-tab-9='<ctrl>9'

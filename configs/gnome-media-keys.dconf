@@ -1,0 +1,27 @@
+[/]
+custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom2/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom3/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom4/']
+
+[custom-keybindings/custom0]
+binding='<Super>Return'
+command='ptyxis'
+name='Open Terminal'
+
+[custom-keybindings/custom1]
+binding='<Super>e'
+command='zed'
+name='Open Editor'
+
+[custom-keybindings/custom2]
+binding='<Super>b'
+command='firefox'
+name='Open Browser'
+
+[custom-keybindings/custom3]
+binding='<Super><Shift>s'
+command='gdbus call --session --dest org.gnome.Shell.Screenshot --object-path /org/gnome/Shell/Screenshot --method org.gnome.Shell.Screenshot.InteractiveScreenshot'
+name='Region Screenshot'
+
+[custom-keybindings/custom4]
+binding='<Control>space'
+command='gdbus call --session --dest org.gnome.Shell --object-path /org/gnome/Shell --method org.gnome.Shell.FocusSearch > /dev/null 2>&1'
+name='Focus Search'

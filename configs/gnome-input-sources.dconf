@@ -1,0 +1,4 @@
+[/]
+current=uint32 0
+sources=[('xkb', 'us')]
+xkb-options=['ctrl:swap_lalt_lctl', 'ctrl:swap_ralt_rctl', 'caps:escape']
