@@ -12,7 +12,7 @@ On a Mac, your thumb rests on `Cmd`. Copy, paste, tab switching, app switching, 
 - **Consistency across apps:** Browsers, terminals, and editors already use `Ctrl` for shortcuts; after the swap, those shortcuts move to the macOS `Cmd` position.
 - **Muscle memory:** If you switch between a Mac and a Linux machine, the modifier placement stays the same.
 - **Speed:** Direct workspace switching (`Super + 1..4`) and a launcher under `Alt + Space` reduce hand travel to the mouse.
-- **Caps Lock as Escape:** A single press of the unused Caps Lock key sends Escape, which is popular for Vim/Neovim users.
+- **Caps Lock as additional Shift:** The unused Caps Lock key sends `Shift`, adding an easier-to-reach Shift key under the left pinky. Both original Shift keys still work normally.
 
 ## What changes
 
@@ -20,7 +20,7 @@ On a Mac, your thumb rests on `Cmd`. Copy, paste, tab switching, app switching, 
 
 - Physical `Alt` → sends `Ctrl`
 - Physical `Ctrl` → sends `Alt`
-- `Caps Lock` → `Escape`
+- `Caps Lock` → additional `Shift` (Left and Right Shift still work normally)
 
 ### System shortcuts (physical `Alt` key)
 
@@ -178,7 +178,7 @@ Then log out and back in.
 
 ```text
 configs/
-  gnome-input-sources.dconf       # xkb options: Alt/Ctrl swap, Caps Lock as Escape
+  gnome-input-sources.dconf       # xkb options: Alt/Ctrl swap, Caps Lock as additional Shift
   gnome-media-keys.dconf          # custom shortcuts (terminal, editor, browser, screenshot, search)
   gnome-wm-keybindings.dconf      # window manager shortcuts (switcher, close, maximize, etc.)
   gnome-shell-keybindings.dconf   # workspace and dock shortcuts
