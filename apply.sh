@@ -23,19 +23,53 @@ dconf load /org/gnome/settings-daemon/plugins/media-keys/ < "${SCRIPT_DIR}/confi
 dconf load /org/gnome/desktop/wm/keybindings/ < "${SCRIPT_DIR}/configs/gnome-wm-keybindings.dconf"
 dconf load /org/gnome/shell/keybindings/ < "${SCRIPT_DIR}/configs/gnome-shell-keybindings.dconf"
 
+# Use the first available terminal for the Super+Return launcher.
+TERMINAL_CMD=""
+for term in ptyxis gnome-terminal kgx alacritty wezterm; do
+    if command -v "${term}" >/dev/null 2>&1; then
+        TERMINAL_CMD="${term}"
+        break
+    fi
+done
+if [[ -n "${TERMINAL_CMD}" ]]; then
+    echo "Setting terminal launcher to: ${TERMINAL_CMD}"
+    gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ command "${TERMINAL_CMD}"
+else
+    echo "Warning: no supported terminal found. Super+Return launcher may not work."
+fi
+
+# Use the first available editor for the Super+E launcher.
+EDITOR_CMD=""
+for ed in zed code gnome-text-editor gedit nvim; do
+    if command -v "${ed}" >/dev/null 2>&1; then
+        EDITOR_CMD="${ed}"
+        break
+    fi
+done
+if [[ -n "${EDITOR_CMD}" ]]; then
+    echo "Setting editor launcher to: ${EDITOR_CMD}"
+    gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/ command "${EDITOR_CMD}"
+else
+    echo "Warning: no supported editor found. Super+E launcher may not work."
+fi
+
 echo "Clearing IBus triggers so Alt+Space can open GNOME search..."
 gsettings set org.freedesktop.ibus.general.hotkey trigger "@as []" || true
 gsettings set org.freedesktop.ibus.general.hotkey triggers "@as []" || true
 
-echo "Applying Ptyxis terminal tab-switching shortcuts..."
-dconf load /org/gnome/Ptyxis/ < "${SCRIPT_DIR}/configs/ptyxis.dconf"
+if command -v ptyxis >/dev/null 2>&1; then
+    echo "Applying Ptyxis terminal tab-switching shortcuts..."
+    dconf load /org/gnome/Ptyxis/ < "${SCRIPT_DIR}/configs/ptyxis.dconf"
+else
+    echo "Ptyxis not installed; skipping Ptyxis tab-switching config."
+fi
 
 echo "WezTerm tab-switching patch is available at:"
 echo "  configs/wezterm-tab-switching.patch"
 echo "Apply it manually with: cd ~/.config/wezterm && git apply /path/to/wezterm-tab-switching.patch"
 echo ""
 echo "Installing Firefox user.js..."
-for profile_dir in "${HOME}/.mozilla/firefox"/*.default* "${HOME}/.config/mozilla/firefox"/*.default*; do
+for profile_dir in "${HOME}/.mozilla/firefox"/*.default* "${HOME}/.config/mozilla/firefox"/*.default* "${HOME}/snap/firefox/common/.mozilla/firefox"/*.default*; do
     if [[ -d "${profile_dir}" ]]; then
         cp "${SCRIPT_DIR}/configs/firefox-user.js" "${profile_dir}/user.js"
         echo "  -> ${profile_dir}/user.js"

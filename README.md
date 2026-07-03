@@ -144,7 +144,14 @@ sudo apt update
 sudo apt install dconf-cli gnome-shell
 ```
 
-GNOME on Ubuntu uses mostly the same schemas, but some default shortcuts differ slightly. Review `configs/gnome-wm-keybindings.dconf` before applying if you use a non-stock GNOME extension like Pop Shell.
+#### Ubuntu-specific notes
+
+- **Terminal:** Ubuntu's default terminal is `gnome-terminal`, not `ptyxis`. The `apply.sh` script automatically detects the first available terminal (`ptyxis`, `gnome-terminal`, `kgx`, `alacritty`, `wezterm`) and updates the `Super+Return` launcher.
+- **Editor:** `zed` may not be installed on Ubuntu. The `apply.sh` script detects `zed`, `code`, `gnome-text-editor`, `gedit`, or `nvim` and updates the `Super+E` launcher accordingly.
+- **Firefox snap:** Ubuntu ships Firefox as a snap by default. Snap Firefox profiles live under `~/snap/firefox/common/.mozilla/firefox/`. The `apply.sh` script copies `user.js` to that location in addition to the standard `~/.mozilla/firefox/` path.
+- **Ubuntu Dock:** Ubuntu uses the Ubuntu Dock extension, which may override some `Super+number` behavior. If `Super+1..4` for workspaces does not behave as expected, open **Settings → Keyboard → Keyboard Shortcuts → View and Customize Shortcuts → Navigation** and check that no dock shortcuts conflict.
+- **Pop Shell:** If you use Pop!_OS with Pop Shell, review `configs/gnome-wm-keybindings.dconf` before applying, since Pop Shell adds its own tiling shortcuts that may overlap.
+- **Wayland vs Xorg:** Ubuntu 22.04+ defaults to Wayland but still supports Xorg at the login screen. This configuration works on both because it uses GNOME settings rather than X11 tools.
 
 ### Arch Linux / EndeavourOS / Manjaro
 
