@@ -135,7 +135,7 @@ Everything should work out of the box. The script uses `gsettings`, `dconf`, and
 sudo dnf install gnome-tweaks  # optional, useful for visual shortcut inspection
 ```
 
-### Ubuntu / Debian / Pop!_OS
+### Ubuntu / Pop!_OS
 
 Install the required tools if they are missing:
 
@@ -153,6 +153,23 @@ sudo apt install dconf-cli gnome-shell
 - **Pop Shell:** If you use Pop!_OS with Pop Shell, review `configs/gnome-wm-keybindings.dconf` before applying, since Pop Shell adds its own tiling shortcuts that may overlap.
 - **Wayland vs Xorg:** Ubuntu 22.04+ defaults to Wayland but still supports Xorg at the login screen. This configuration works on both because it uses GNOME settings rather than X11 tools.
 
+### Debian
+
+Install the required tools if they are missing:
+
+```bash
+sudo apt update
+sudo apt install dconf-cli gnome-shell
+```
+
+#### Debian-specific notes
+
+- **Terminal:** Debian's default GNOME terminal is `gnome-terminal`. `apply.sh` will detect and use it automatically.
+- **Editor:** `gedit` or `gnome-text-editor` are the most common graphical editors on Debian. `apply.sh` detects `zed`, `code`, `gnome-text-editor`, `gedit`, or `nvim`.
+- **Firefox:** Debian ships Firefox as a native `.deb` package (or Firefox ESR in some releases). Profiles are at `~/.mozilla/firefox/`. If you installed Firefox from a flatpak or snap, copy `configs/firefox-user.js` to the appropriate profile directory manually.
+- **Stock GNOME:** Debian uses a very close-to-stock GNOME session, so the default shortcuts in this repo should apply cleanly.
+- **Wayland vs Xorg:** Debian defaults to Wayland for GNOME when available, but Xorg is still an option at login. The configuration works on both.
+
 ### Arch Linux / EndeavourOS / Manjaro
 
 Install the required tools:
@@ -161,11 +178,19 @@ Install the required tools:
 sudo pacman -S dconf gnome-shell gsettings-desktop-schemas
 ```
 
-If you use a custom GNOME session, verify that `org.gnome.desktop.wm.keybindings` and `org.gnome.settings-daemon.plugins.media-keys` schemas exist:
+#### Arch-specific notes
 
-```bash
-gsettings list-schemas | grep -E "wm.keybindings|media-keys"
-```
+- **Terminal:** Arch does not ship a default terminal. Common choices are `alacritty`, `wezterm`, `gnome-terminal`, or `kitty`. `apply.sh` detects any of the supported terminals and updates the launcher.
+- **Editor:** `zed` and `code` may need to be installed from the AUR or official repositories. `apply.sh` falls back to `gnome-text-editor`, `gedit`, or `nvim` if those are present.
+- **Firefox:** The standard Arch package stores profiles at `~/.mozilla/firefox/`. If you use the Flatpak, profiles are under `~/.var/org.mozilla.firefox/.mozilla/firefox/`.
+- **AUR packages:** `ptyxis` and `zed` are often only available through the AUR. If you want the exact Fedora defaults, install them first; otherwise `apply.sh` will pick the next available terminal/editor.
+- **Minimal GNOME installs:** If you installed only `gnome-shell` without the full GNOME group, verify the required schemas exist:
+
+  ```bash
+  gsettings list-schemas | grep -E "wm.keybindings|media-keys"
+  ```
+
+- **Wayland vs Xorg:** Arch GNOME defaults to Wayland but supports Xorg. The configuration works on both display servers.
 
 ### Other desktop environments
 

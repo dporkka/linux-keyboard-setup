@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Apply mac-like keyboard configuration on GNOME/Wayland.
-# Tested on Fedora 44 Workstation with GNOME Classic on Wayland.
+# Apply mac-like keyboard configuration on GNOME.
+# Tested on Fedora 44 Workstation (GNOME Classic on Wayland).
+# Also supports Ubuntu, Debian, Arch Linux, and other GNOME-based distributions.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -69,7 +70,11 @@ echo "  configs/wezterm-tab-switching.patch"
 echo "Apply it manually with: cd ~/.config/wezterm && git apply /path/to/wezterm-tab-switching.patch"
 echo ""
 echo "Installing Firefox user.js..."
-for profile_dir in "${HOME}/.mozilla/firefox"/*.default* "${HOME}/.config/mozilla/firefox"/*.default* "${HOME}/snap/firefox/common/.mozilla/firefox"/*.default*; do
+for profile_dir in \
+    "${HOME}/.mozilla/firefox"/*.default* \
+    "${HOME}/.config/mozilla/firefox"/*.default* \
+    "${HOME}/snap/firefox/common/.mozilla/firefox"/*.default* \
+    "${HOME}/.var/org.mozilla.firefox/.mozilla/firefox"/*.default*; do
     if [[ -d "${profile_dir}" ]]; then
         cp "${SCRIPT_DIR}/configs/firefox-user.js" "${profile_dir}/user.js"
         echo "  -> ${profile_dir}/user.js"
