@@ -50,6 +50,10 @@ CapsLock::Shift
 !9::Send "^9"
 !0::Send "^0"      ; Last tab in many apps
 
+; Previous / next tab (works in browsers and Windows Terminal)
+![::Send "^{PgUp}"
+!]::Send "^{PgDn}"
+
 ; Window management inside apps
 !n::Send "^n"      ; New window
 !o::Send "^o"      ; Open file

@@ -69,6 +69,15 @@ echo "WezTerm tab-switching patch is available at:"
 echo "  configs/wezterm-tab-switching.patch"
 echo "Apply it manually with: cd ~/.config/wezterm && git apply /path/to/wezterm-tab-switching.patch"
 echo ""
+if command -v keyd >/dev/null 2>&1; then
+    echo "keyd is installed. To enable Alt+[ / Alt+] tab navigation, copy the config:"
+    echo "  sudo install -Dm644 ${SCRIPT_DIR}/configs/keyd.conf /etc/keyd/default.conf"
+    echo "  sudo keyd reload"
+else
+    echo "keyd is not installed; Alt+[ / Alt+] browser tab navigation will not work."
+    echo "See README.md for keyd installation instructions."
+fi
+echo ""
 echo "Installing Firefox user.js..."
 for profile_dir in \
     "${HOME}/.mozilla/firefox"/*.default* \

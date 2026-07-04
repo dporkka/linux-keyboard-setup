@@ -50,6 +50,7 @@ Most apps already use `Ctrl` for these, so they move to the physical `Alt` key:
 | `Alt + R` | Reload |
 | `Alt + F` | Find |
 | `Alt + 1..9` | Switch to tab 1–9 |
+| `Alt + [` / `Alt + ]` | Previous / next tab (with keyd on Linux / AHK on WSL) |
 
 ### Custom launchers
 
@@ -64,13 +65,55 @@ Most apps already use `Ctrl` for these, so they move to the physical `Alt` key:
 
 ### Terminal tab switching
 
-- **Ptyxis:** remapped to `Ctrl + 1..0`, so `Alt + 1..0` switches tabs.
-- **WezTerm:** patch included (`configs/wezterm-tab-switching.patch`) that adds `Ctrl + 1..9` tab switching.
+- **Ptyxis:** remapped to `Ctrl + 1..0`, so `Alt + 1..0` switches tabs. The default `Ctrl + PageUp` / `Ctrl + PageDown` shortcuts move to the previous / next tab; keyd (Linux) and the AHK script (WSL) translate `Alt + [` / `Alt + ]` into those chords.
+- **WezTerm:** patch included (`configs/wezterm-tab-switching.patch`) that adds `Ctrl + 1..9` tab switching plus `Ctrl + [` / `Ctrl + ]` and `Ctrl + PageUp` / `Ctrl + PageDown` for previous / next tab.
 
 ### Browser
 
 - **Firefox:** `user.js` makes `Ctrl` the primary accelerator, so `Alt + 1..9` switches tabs and `Alt + C/V` copies/pastes.
 - **Chromium / Chrome / Edge:** already use `Ctrl + 1..9` for tabs, so the swap makes `Alt + 1..9` work immediately.
+- **Previous / next tab (`Alt + [` / `Alt + ]`):** with `keyd` (Linux) or the AutoHotkey script (WSL) installed, these chords are translated into `Ctrl + PageUp` / `Ctrl + PageDown`, which Firefox and Chromium already use for previous / next tab.
+
+### Cross-platform previous / next tab
+
+Physical `Alt + [` / `Alt + ]` is translated into the standard `Ctrl + PageUp` / `Ctrl + PageDown` tab-switching chords so it works in Firefox, Chrome, Edge, WezTerm, and Windows Terminal.
+
+#### Linux (Wayland or X11)
+
+Install `keyd` and load the included config:
+
+```bash
+# Fedora
+sudo dnf copr enable alternateved/keyd
+sudo dnf install keyd
+
+# Ubuntu 25.04+ / Debian 13+
+sudo apt install keyd
+
+# Arch
+sudo pacman -S keyd
+```
+
+Then copy the config and start the daemon:
+
+```bash
+sudo install -Dm644 configs/keyd.conf /etc/keyd/default.conf
+sudo systemctl enable --now keyd
+sudo keyd reload
+```
+
+`keyd` runs below the display server, so the same config works on Wayland, X11, and even a Linux VT.
+
+#### WSL / Windows
+
+Run the AutoHotkey v2 script on the Windows host:
+
+```powershell
+# From the windows/ directory, double-click keyboard-macos.ahk,
+# or place a shortcut to it in your Startup folder.
+```
+
+The script now sends `Ctrl + PageUp` / `Ctrl + PageDown` when you press physical `Alt + [` / `Alt + ]`. Add the `windows/windows-terminal-shortcuts.json` actions to Windows Terminal so the same chords switch WSL tabs.
 
 ## Requirements
 
@@ -235,9 +278,10 @@ configs/
   gnome-media-keys.dconf          # custom shortcuts (terminal, editor, browser, screenshot, search)
   gnome-wm-keybindings.dconf      # window manager shortcuts (switcher, close, maximize, etc.)
   gnome-shell-keybindings.dconf   # workspace and dock shortcuts
-  ptyxis.dconf                    # terminal tab-switching config
+  ptyxis.dconf                    # terminal tab-switching config (numbered tabs)
   firefox-user.js                 # Firefox accelerator key tweak
-  wezterm-tab-switching.patch     # WezTerm Ctrl+number tab bindings
+  wezterm-tab-switching.patch     # WezTerm Ctrl+number / Ctrl+bracket / Ctrl+PageUp tab bindings
+  keyd.conf                       # Linux keyd config for Alt+[ / Alt+] previous/next tab
 windows/
   keyboard-macos.ahk              # AutoHotkey v2 script for Windows/WSL
   windows-terminal-shortcuts.json # Windows Terminal tab-switching keybindings

@@ -2,7 +2,7 @@
 # Revert keyboard settings to the state before the mac-like swap.
 set -euo pipefail
 
-BACKUP_DIR="${HOME}/.local/share/kimi-keyboard-setup"
+BACKUP_DIR="${HOME}/.local/share/linux-keyboard-setup-backups"
 
 echo "Reverting keyboard settings..."
 

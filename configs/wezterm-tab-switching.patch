@@ -2,7 +2,7 @@ diff --git a/keys.lua b/keys.lua
 index f26cb5c..90e61fd 100644
 --- a/keys.lua
 +++ b/keys.lua
-@@ -136,6 +136,18 @@ function M.apply(config)
+@@ -136,6 +136,28 @@ function M.apply(config)
      -- Clipboard (OSC 52 keeps the Windows host clipboard hydrated from yanks).
      { key = "c", mods = "CMD", action = act.CopyTo("ClipboardAndPrimarySelection") },
      { key = "v", mods = "CMD", action = act.PasteFrom("Clipboard") },
@@ -18,6 +18,16 @@ index f26cb5c..90e61fd 100644
 +    { key = "7", mods = "CTRL", action = act.ActivateTab(6) },
 +    { key = "8", mods = "CTRL", action = act.ActivateTab(7) },
 +    { key = "9", mods = "CTRL", action = act.ActivateTab(8) },
++
++    -- mac-like previous/next tab: physical Alt+[ and Alt+] send Ctrl+[ and
++    -- Ctrl+] after the system-wide Alt/Ctrl swap.
++    { key = "[", mods = "CTRL", action = act.ActivateTabRelative(-1) },
++    { key = "]", mods = "CTRL", action = act.ActivateTabRelative(1) },
++
++    -- Cross-platform previous/next tab for use with keyd / AutoHotkey, which
++    -- translate physical Alt+[ / Alt+] into Ctrl+PageUp / Ctrl+PageDown.
++    { key = "PageUp",   mods = "CTRL", action = act.ActivateTabRelative(-1) },
++    { key = "PageDown", mods = "CTRL", action = act.ActivateTabRelative(1) },
    }
  
    -- Pane marks: LEADER m [a-z].
